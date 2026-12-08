@@ -1,4 +1,4 @@
-import retrato from "@/assets/bruna-retrato.png";
+import retrato from "@/assets/bruna-sobre.webp";
 import { Cta, Eyebrow, Highlight, Reveal, Watermark } from "./ui";
 
 const observations = ["Sua pele.", "Seus fios.", "Sua anatomia.", "Seu estilo.", "Sua rotina."];
@@ -17,9 +17,9 @@ export function About() {
             />
             <img
               src={retrato}
-              alt="Retrato de Bruna Espada, de blazer preto, sentada em uma poltrona"
-              width={1024}
-              height={1536}
+              alt="Bruna Espada em pé no ateliê, de blusa branca e calça preta"
+              width={1073}
+              height={1600}
               loading="lazy"
               className="relative h-[68vh] min-h-[420px] w-full object-cover object-top"
             />

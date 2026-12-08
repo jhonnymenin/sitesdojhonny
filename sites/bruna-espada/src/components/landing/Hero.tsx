@@ -1,4 +1,4 @@
-import janela from "@/assets/bruna-janela.png";
+import retratoHero from "@/assets/bruna-hero.webp";
 import { Cta, GoldRule, Reveal, Watermark } from "./ui";
 
 const specialties = ["Micropigmentação", "Regeneração", "Despigmentação", "Estética Avançada"];
@@ -66,10 +66,10 @@ export function Hero() {
               className="absolute -left-4 -top-4 h-full w-full border border-gold/30 md:-left-6 md:-top-6"
             />
             <img
-              src={janela}
-              alt="Bruna Espada junto à janela, com camisa branca, segurando uma xícara"
-              width={1236}
-              height={1318}
+              src={retratoHero}
+              alt="Bruna Espada de blazer branco, em retrato sobre fundo escuro"
+              width={1073}
+              height={1600}
               className="relative h-[62vh] min-h-[380px] w-full object-cover object-top md:h-[76vh]"
             />
           </div>
