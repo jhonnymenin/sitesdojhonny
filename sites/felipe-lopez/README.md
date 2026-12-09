@@ -145,3 +145,67 @@ ninguém confirmou que existe. Quando a equipe confirmar, a linha a acrescentar
 é "Imagens divulgadas com autorização da paciente." E vale lembrar que a
 Resolução CFM 1.974/2011 veda imagens de antes e depois em publicidade médica
 — o vídeo tem uma.
+
+## Rastreamento da Meta (09/12/2026)
+
+Até esta data a página não media **nada**: nem pixel, nem GA, nem GTM. A
+campanha de Leads que vai rodar otimiza pelo evento `Contact` — clique no
+WhatsApp —, e sem ele o anúncio otimizaria às cegas.
+
+**Pixel:** `512843985159665`. O ID está no código (`src/lib/meta-pixel.ts`) e
+não é segredo: ele aparece no HTML de qualquer site que rode pixel.
+
+**O token da API de Conversões é segredo e não está no repositório.** Ele é
+lido de `META_CAPI_TOKEN`, só no servidor, e precisa ser configurado no painel
+da Vercel. Ver `.env.example`.
+
+### Como está montado
+
+| Arquivo | Papel |
+| --- | --- |
+| `src/lib/dominios.ts` | lista de hosts de produção; única fonte da trava |
+| `src/lib/meta-pixel.ts` | pixel do navegador, `_fbc`, `event_id`, envio ao servidor |
+| `src/lib/meta-comportamento.ts` | scroll, tempo de aba ativa, seções vistas |
+| `src/lib/meta-capi.ts` | API de Conversões, lado servidor |
+| `src/components/site/MetaPixel.tsx` | liga tudo; `<noscript>` do pixel |
+
+A rota `/api/meta-eventos` é atendida em `src/server.ts`, **antes do roteador**:
+esta versão do TanStack Start não expõe rota de servidor por arquivo, e o entry
+já é um `fetch`.
+
+### Eventos
+
+Navegador **e** servidor, com o mesmo `event_id` (deduplicação):
+
+- `PageView` — no carregamento. O envio ao servidor espera o `_fbp` aparecer
+  (até 2s), senão o evento mais frequente seria o de pior correspondência.
+- `ViewContent` — quando a seção `#metodo` cruza o meio da tela. Plano B: 50%
+  de scroll, caso o id deixe de existir.
+- `Contact` — clique em qualquer um dos **quatro** botões de WhatsApp.
+
+Só navegador, uma vez por sessão cada (`sessionStorage`):
+
+- `Scroll25/50/75/90`
+- `Time30s/60s/120s` — o relógio **pausa** com a aba oculta.
+- `SecaoVista` — `inicio`, `video`, `metodo`, `dr`, `pergunta`, `avaliacao`.
+- `CliqueWhatsapp` — `posicao`: `meio`, `meio`, `final`, `flutuante`.
+
+### Duas armadilhas que já custaram caro aqui
+
+**Seção mais alta que a tela.** A primeira versão do `SecaoVista` usava
+`threshold: 0.35`. A seção do Dr. tem mais de duas telas de altura, então 35%
+dela nunca estão visíveis ao mesmo tempo e o evento era **impossível** —
+silenciosamente. Agora a seção conta ao cruzar a faixa central da tela, e a
+altura deixou de importar.
+
+**Trava de domínio.** O pixel só carrega nos hosts de `dominios.ts`. Sem isso
+um `npm run dev` contaria PageView na conta de anúncios real. Ao acrescentar
+domínio na Vercel, acrescentar nos **dois** lugares: `dominios.ts` (navegador)
+e `HOSTS_PERMITIDOS` em `meta-capi.ts` (servidor).
+
+### Nada de dado de saúde
+
+É site de saúde: o `custom_data` dos eventos de servidor vem de uma tabela fixa
+em `meta-capi.ts`, escolhida pelo nome do evento, e o que o navegador mandar
+nesse campo é **ignorado**. Nenhuma alteração na página consegue injetar
+parâmetro novo sem passar por ali. Não existem eventos `Lead` nem `Purchase`.

@@ -9,6 +9,8 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 
+import { MetaPixel, MetaPixelNoScript } from "@/components/site/MetaPixel";
+
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -74,14 +76,32 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Dr. Luís Felipe Lopez — Cirurgião Plástico · Método Elevation®" },
-      { name: "description", content: "Rejuvenescimento facial com naturalidade. Método Elevation® por Dr. Luís Felipe Lopez — Deep Plane Facelift, cirurgia mamária e atendimento exclusivo em São Paulo." },
+      {
+        name: "description",
+        content:
+          "Rejuvenescimento facial com naturalidade. Método Elevation® por Dr. Luís Felipe Lopez — Deep Plane Facelift, cirurgia mamária e atendimento exclusivo em São Paulo.",
+      },
       { name: "author", content: "Dr. Luís Felipe Lopez" },
-      { property: "og:title", content: "Dr. Luís Felipe Lopez — Cirurgião Plástico · Método Elevation®" },
-      { property: "og:description", content: "Rejuvenescimento facial com naturalidade. Método Elevation® por Dr. Luís Felipe Lopez — Deep Plane Facelift, cirurgia mamária e atendimento exclusivo em São Paulo." },
+      {
+        property: "og:title",
+        content: "Dr. Luís Felipe Lopez — Cirurgião Plástico · Método Elevation®",
+      },
+      {
+        property: "og:description",
+        content:
+          "Rejuvenescimento facial com naturalidade. Método Elevation® por Dr. Luís Felipe Lopez — Deep Plane Facelift, cirurgia mamária e atendimento exclusivo em São Paulo.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Dr. Luís Felipe Lopez — Cirurgião Plástico · Método Elevation®" },
-      { name: "twitter:description", content: "Rejuvenescimento facial com naturalidade. Método Elevation® por Dr. Luís Felipe Lopez — Deep Plane Facelift, cirurgia mamária e atendimento exclusivo em São Paulo." },
+      {
+        name: "twitter:title",
+        content: "Dr. Luís Felipe Lopez — Cirurgião Plástico · Método Elevation®",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Rejuvenescimento facial com naturalidade. Método Elevation® por Dr. Luís Felipe Lopez — Deep Plane Facelift, cirurgia mamária e atendimento exclusivo em São Paulo.",
+      },
       { property: "og:image", content: "https://felipe.on-dig.online/og-image.png" },
       { name: "twitter:image", content: "https://felipe.on-dig.online/og-image.png" },
     ],
@@ -111,6 +131,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <MetaPixelNoScript />
         {children}
         <Scripts />
       </body>
@@ -123,6 +144,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <MetaPixel />
       <Outlet />
     </QueryClientProvider>
   );

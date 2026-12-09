@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Logo } from "@/components/site/Logo";
 import { LogoMark } from "@/components/site/LogoMark";
 import { useReveal } from "@/hooks/use-reveal";
+import { rastrear, rastrearCustom } from "@/lib/meta-pixel";
 import elevationLogo from "@/assets/elevation-logo-preto.webp";
 import drRecorte from "@/assets/dr-recorte.webp";
 import drUniforme from "@/assets/dr-uniforme.webp";
@@ -20,10 +21,33 @@ import drOperando from "@/assets/centro-cirurgico-operando.webp";
  * caso o Dr. queira as outras especialidades de novo.
  */
 
-/* O número é o mesmo do rodapé; a mensagem muda conforme o botão, para que a
- * conversa já comece sabendo de onde o paciente veio. */
-const WHATS = "https://wa.me/5511912216788";
-const whats = (assunto: string) => `${WHATS}?text=${encodeURIComponent(assunto)}`;
+/*
+ * O WhatsApp é o único destino de conversão da página — não existe formulário.
+ *
+ * A mensagem é a mesma em todos os botões, pedida no briefing de 09/12/2026:
+ * o atendimento precisa reconhecer de imediato que a conversa veio da LP. Até
+ * então cada botão mandava um texto próprio; quem distingue o botão agora é o
+ * evento `CliqueWhatsapp`, que carrega a posição — informação que antes vivia
+ * no texto e agora vive na medição, onde serve para otimizar campanha.
+ */
+const WHATS =
+  "https://wa.me/5511912216788?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o.";
+
+/*
+ * Clique em botão de WhatsApp.
+ *
+ * `Contact` é o evento pelo qual a campanha de Leads otimiza; `CliqueWhatsapp`
+ * diz de qual botão partiu. Os dois saem antes de a aba abrir.
+ *
+ * Todos os botões abrem em nova aba (`target="_blank"`), então a página atual
+ * não sai de baixo do pixel e não há necessidade de segurar o redirect por
+ * 300ms. Se algum botão voltar a abrir na mesma aba, o atraso passa a ser
+ * necessário — e o `sendBeacon` em meta-pixel.ts já cobre esse caso.
+ */
+const cliqueWhats = (posicao: string) => () => {
+  rastrear("Contact");
+  rastrearCustom("CliqueWhatsapp", { posicao });
+};
 
 /*
  * A composição de vídeo / antes e depois da paciente Márcia pedida no briefing
@@ -447,9 +471,9 @@ function Landing() {
               className="mt-8 font-body text-base md:text-lg leading-relaxed max-w-xl"
               style={{ color: "var(--brown-soft)" }}
             >
-              A marcação feita antes de uma cirurgia mostra o que o Método Elevation reposiciona —
-              e por quê. É a mesma conversa que acontece na avaliação, com o rosto de cada paciente
-              à frente.
+              A marcação feita antes de uma cirurgia mostra o que o Método Elevation reposiciona — e
+              por quê. É a mesma conversa que acontece na avaliação, com o rosto de cada paciente à
+              frente.
             </p>
             {/*
               Não afirmo aqui que há autorização de uso de imagem: ninguém me
@@ -457,13 +481,15 @@ function Landing() {
               que não dizer nada. Quando a equipe confirmar, a linha a usar é
               "Imagens divulgadas com autorização da paciente."
             */}
-            <p className="mt-5 font-body text-sm leading-relaxed" style={{ color: "var(--brown-soft)" }}>
+            <p
+              className="mt-5 font-body text-sm leading-relaxed"
+              style={{ color: "var(--brown-soft)" }}
+            >
               Vídeo com legendas.
             </p>
             <a
-              href={whats(
-                "Olá! Vi o vídeo na página do Método Elevation e gostaria de agendar uma avaliação.",
-              )}
+              href={WHATS}
+              onClick={cliqueWhats("meio")}
               target="_blank"
               rel="noreferrer"
               className="btn-ghost mt-8"
@@ -562,9 +588,8 @@ function Landing() {
             Qual região do seu rosto você sente que mais mudou com o tempo?
           </p>
           <a
-            href={whats(
-              "Olá! Vim pela página do Método Elevation e gostaria de agendar uma avaliação.",
-            )}
+            href={WHATS}
+            onClick={cliqueWhats("meio")}
             target="_blank"
             rel="noreferrer"
             className="btn-gold mt-9"
@@ -681,7 +706,11 @@ function Landing() {
       </section>
 
       {/* Fecho do Bloco 3, em faixa escura para separar da conversão */}
-      <section className="section-dark px-6 md:px-10 lg:px-14 py-16 md:py-20 text-center reveal">
+      {/* id só para a medição nomear a seção; nada de CSS depende dele */}
+      <section
+        id="pergunta"
+        className="section-dark px-6 md:px-10 lg:px-14 py-16 md:py-20 text-center reveal"
+      >
         <p
           className="font-display font-light leading-tight max-w-3xl mx-auto"
           style={{ fontSize: "clamp(1.8rem, 3.4vw, 3rem)" }}
@@ -736,9 +765,8 @@ function Landing() {
             </p>
 
             <a
-              href={whats(
-                "Olá! Vim pela página do Método Elevation e gostaria de agendar minha avaliação personalizada.",
-              )}
+              href={WHATS}
+              onClick={cliqueWhats("final")}
               target="_blank"
               rel="noreferrer"
               className="btn-dark mt-10"
@@ -851,7 +879,8 @@ function Landing() {
 
       {/* WhatsApp flutuante */}
       <a
-        href={whats("Olá! Vim pela página do Método Elevation.")}
+        href={WHATS}
+        onClick={cliqueWhats("flutuante")}
         target="_blank"
         rel="noreferrer"
         aria-label="WhatsApp"
