@@ -1,41 +1,24 @@
 import { Reveal } from "./Reveal";
+import { PressVideos } from "./PressVideos";
+import { veiculosComprovados } from "@/lib/imprensa";
 
-const outlets = [
-  "Jovem Pan Saúde",
-  "Veja",
-  "Isto É",
-  "Record",
-  "Fala Brasil",
-  "Tha Com Tudo",
-  "Gazeta",
-  "CNN Brasil",
-  "Estado de Minas",
-  "Correio Braziliense",
-  "UOL",
-  "Mariana Kotscho",
-];
-
-const articles: { outlet: string; title: string }[] = [
-  { outlet: "Jovem Pan Saúde", title: "Entrevista 1 — Ablação de tireoide sem cirurgia" },
-  { outlet: "Jovem Pan Saúde", title: "Entrevista 2 — Nódulos: quando tratar e quando acompanhar" },
-  { outlet: "Jovem Pan Saúde", title: "Entrevista 3 — Avanços no tratamento minimamente invasivo" },
-  { outlet: "Veja", title: "Reportagem 1 — A revolução no tratamento dos nódulos da tireoide" },
-  { outlet: "Veja", title: "Reportagem 2 — Preservar a tireoide é possível" },
-  { outlet: "Isto É", title: "O pioneiro brasileiro da ablação de tireoide" },
-  { outlet: "Record", title: "Entrevista 1 — Técnica dispensa a cirurgia de tireoide" },
-  { outlet: "Record · Fala Brasil", title: "Entrevista 2 — Ablação por radiofrequência na prática" },
-  { outlet: "Record · Tha Com Tudo", title: "Entrevista 1 — Tireoide sem medo" },
-  { outlet: "Record · Tha Com Tudo", title: "Entrevista 2 — Diagnóstico por ultrassom multiparamétrico" },
-  { outlet: "Record · Tha Com Tudo", title: "Entrevista 3 — Recuperação e resultados da ablação" },
-  { outlet: "Gazeta · Você Bonita", title: "Nódulos de tireoide: o que toda mulher precisa saber" },
-  { outlet: "CNN · Sinais Vitais", title: "Ablação térmica muda o futuro do tratamento da tireoide" },
-  { outlet: "Estado de Minas", title: "Tratamento sem cortes para nódulos da tireoide" },
-  { outlet: "Correio Braziliense", title: "Medicina intervencionista chega à tireoide" },
-  { outlet: "UOL", title: "Matéria 1 — Como funciona a ablação por radiofrequência" },
-  { outlet: "UOL", title: "Matéria 2 — Quem pode fazer o procedimento" },
-  { outlet: "Mariana Kotscho", title: "Conversa 1 — Cuidar da tireoide com acolhimento" },
-  { outlet: "Mariana Kotscho", title: "Conversa 2 — Histórias de pacientes" },
-];
+/*
+ * Reconhecimento da imprensa.
+ *
+ * Até 15/12/2026 esta seção era um rascunho que foi ao ar: dezenove cards com
+ * `href="#"` e títulos inventados ("Entrevista 1 —", "Reportagem 1 —"), e um
+ * letreiro com doze veículos. Nenhum card levava a lugar nenhum.
+ *
+ * Agora ela mostra as participações em vídeo que existem de fato — ver
+ * PressVideos.tsx, onde está a apuração — e o letreiro lista só os veículos
+ * que esses vídeos comprovam.
+ *
+ * Saíram daqui, por falta de prova: Veja, Isto É, CNN · Sinais Vitais, Estado
+ * de Minas, Correio Braziliense, UOL, Mariana Kotscho e Record · Fala Brasil.
+ * Podem muito bem existir — matéria impressa, link de portal, vídeo no site da
+ * emissora —, só não há nada no canal que as sustente. Quando o Dr. mandar os
+ * links, voltam, com o link de verdade.
+ */
 
 export function Press() {
   return (
@@ -51,8 +34,8 @@ export function Press() {
           </Reveal>
           <Reveal delay={0.1}>
             <h2 className="mt-6 font-display font-light text-3xl sm:text-4xl leading-[1.05]">
-              Reconhecimento da <span className="italic gradient-gold">imprensa</span> <br />
-              e da comunidade científica
+              Reconhecimento da <span className="italic gradient-gold">imprensa</span> <br />e da
+              comunidade científica
             </h2>
           </Reveal>
         </div>
@@ -60,8 +43,17 @@ export function Press() {
         <div className="mt-16 overflow-hidden relative">
           <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[var(--surface)] to-transparent z-10" />
           <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[var(--surface)] to-transparent z-10" />
+          {/*
+            Com cinco nomes, duas cópias deixavam buraco no fim do laço em tela
+            larga. Quatro cópias mantêm a fita contínua sem mudar a animação.
+          */}
           <div className="flex gap-16 animate-marquee w-max items-center">
-            {[...outlets, ...outlets].map((o, i) => (
+            {[
+              ...veiculosComprovados,
+              ...veiculosComprovados,
+              ...veiculosComprovados,
+              ...veiculosComprovados,
+            ].map((o, i) => (
               <div
                 key={i}
                 className="font-display italic text-2xl text-foreground/40 hover:text-gold transition-colors duration-500 whitespace-nowrap"
@@ -72,19 +64,9 @@ export function Press() {
           </div>
         </div>
 
-        <div className="mt-20 grid md:grid-cols-3 gap-px bg-[rgba(201,162,76,0.12)]">
-          {articles.map((a, i) => (
-            <Reveal key={`${a.outlet}-${a.title}`} delay={Math.min(i, 8) * 0.05}>
-              <a href="#" className="group bg-background p-8 h-full flex flex-col hover:bg-surface/40 transition-colors duration-500">
-                <span className="text-[10px] uppercase tracking-[0.28em] text-gold">{a.outlet}</span>
-                <h3 className="mt-5 font-display text-xl sm:text-2xl leading-snug text-foreground flex-1">{a.title}</h3>
-                <div className="mt-8 pt-5 border-t hairline flex items-center justify-end text-xs">
-                  <span className="text-gold tracking-wide group-hover:translate-x-1 transition-transform">Ver entrevista →</span>
-                </div>
-              </a>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={0.15}>
+          <PressVideos />
+        </Reveal>
       </div>
     </section>
   );
