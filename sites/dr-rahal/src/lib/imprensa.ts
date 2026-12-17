@@ -1,3 +1,5 @@
+import { materias } from "@/content/materias";
+
 import thumbRTDSusjtfO8 from "../assets/imprensa/RTDSusjtfO8.webp";
 import thumbk9YcnvdSNi8 from "../assets/imprensa/k9YcnvdSNi8.webp";
 import thumbNOSTABgfKYU from "../assets/imprensa/NOSTABgfKYU.webp";
@@ -135,11 +137,15 @@ export const participacoes: Participacao[] = [
   },
 ];
 
-/** Veículos que os vídeos acima comprovam. É a fonte do letreiro da seção. */
-export const veiculosComprovados = [
-  "Gazeta · Você Bonita",
-  "SBT Brasil",
-  "Record · Tha Com Tudo",
-  "Jovem Pan · JP Saúde",
-  "Revista Oeste",
-];
+/**
+ * Os veículos do letreiro da seção.
+ *
+ * Derivado, nunca escrito à mão: sai dos vídeos acima e das matérias em
+ * `content/materias.ts`. Assim o letreiro não consegue citar veículo sem
+ * lastro — para um nome aparecer ali, tem de existir um vídeo ou uma matéria
+ * com link. Era exatamente o problema da versão anterior, que anunciava doze
+ * veículos e comprovava nenhum.
+ */
+export const veiculosComprovados = Array.from(
+  new Set([...participacoes.map((p) => p.programa), ...materias.map((m) => m.veiculo)]),
+);

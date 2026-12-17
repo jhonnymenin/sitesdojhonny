@@ -48,17 +48,23 @@ export function Blog() {
                     </span>
                   </div>
                   <div className="absolute top-5 left-5">
-                    <span className="text-[10px] uppercase tracking-[0.28em] text-gold">{p.tag}</span>
+                    <span className="text-[10px] uppercase tracking-[0.28em] text-gold">
+                      {p.tag}
+                    </span>
                   </div>
                 </div>
                 <div className="p-8 flex flex-col flex-1">
                   <h3 className="font-display text-2xl leading-snug text-foreground">{p.title}</h3>
-                  <p className="mt-4 text-sm text-muted-foreground font-light leading-relaxed flex-1">{p.excerpt}</p>
+                  <p className="mt-4 text-sm text-muted-foreground font-light leading-relaxed flex-1">
+                    {p.excerpt}
+                  </p>
                   <div className="mt-8 pt-5 border-t hairline flex items-center justify-between text-xs">
                     <span className="text-gold tracking-wide group-hover:translate-x-1 transition-transform">
                       {published ? "Ler artigo →" : "Em breve"}
                     </span>
-                    <span className="text-muted-foreground tracking-wide">{p.readTime} de leitura</span>
+                    <span className="text-muted-foreground tracking-wide">
+                      {p.readTime} de leitura
+                    </span>
                   </div>
                 </div>
               </article>
@@ -83,7 +89,25 @@ export function Blog() {
             <Link to="/blog" className="btn-outline-brand">
               Ver todos os artigos
             </Link>
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="text-gold text-sm tracking-wide border-b border-gold/40 pb-1 hover:border-gold">
+            {/*
+              A lista de matérias de imprensa vive no /blog, não aqui: a home já
+              está longa demais e o pedido era não esticá-la. Este link entra na
+              MESMA linha dos outros dois, então não acrescenta altura nenhuma
+              no desktop — e é o único caminho da home até elas.
+            */}
+            <Link
+              to="/blog"
+              hash="imprensa"
+              className="text-gold text-sm tracking-wide border-b border-gold/40 pb-1 hover:border-gold"
+            >
+              Na imprensa →
+            </Link>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="text-gold text-sm tracking-wide border-b border-gold/40 pb-1 hover:border-gold"
+            >
               Agendar avaliação →
             </a>
           </div>

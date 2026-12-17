@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BlogShell } from "@/components/BlogShell";
+import { NaImprensa } from "@/components/NaImprensa";
 import { Reveal } from "@/components/Reveal";
 import { posts, isPublished } from "@/content/blog";
 import { siteUrl } from "@/lib/site";
@@ -70,11 +71,15 @@ function BlogIndex() {
                       </span>
                     </div>
                     <div className="absolute top-5 left-5">
-                      <span className="text-[10px] uppercase tracking-[0.28em] text-gold">{p.tag}</span>
+                      <span className="text-[10px] uppercase tracking-[0.28em] text-gold">
+                        {p.tag}
+                      </span>
                     </div>
                   </div>
                   <div className="p-8 flex flex-col flex-1">
-                    <h2 className="font-display text-2xl leading-snug text-foreground">{p.title}</h2>
+                    <h2 className="font-display text-2xl leading-snug text-foreground">
+                      {p.title}
+                    </h2>
                     <p className="mt-4 text-sm text-muted-foreground font-light leading-relaxed flex-1">
                       {p.excerpt}
                     </p>
@@ -82,7 +87,9 @@ function BlogIndex() {
                       <span className="text-gold tracking-wide group-hover:translate-x-1 transition-transform">
                         {published ? "Ler artigo →" : "Em breve"}
                       </span>
-                      <span className="text-muted-foreground tracking-wide">{p.readTime} de leitura</span>
+                      <span className="text-muted-foreground tracking-wide">
+                        {p.readTime} de leitura
+                      </span>
                     </div>
                   </div>
                 </article>
@@ -103,6 +110,8 @@ function BlogIndex() {
           </div>
         </div>
       </section>
+
+      <NaImprensa />
     </BlogShell>
   );
 }
